@@ -529,18 +529,35 @@
   ['copy', 'cut'].forEach(ev => document.addEventListener(ev, e => { if (!e.target.closest('input, textarea')) { e.preventDefault(); if (e.clipboardData) e.clipboardData.setData('text/plain', '© Pinnakle Media · pinnaklemedia.com'); } }));
   document.addEventListener('keydown', e => { const k = e.key.toLowerCase(); if ((e.metaKey || e.ctrlKey) && ['s', 'u', 'p', 'a', 'c', 'x'].includes(k) && !e.target.closest('input, textarea')) e.preventDefault(); if (k === 'f12' || ((e.metaKey || e.ctrlKey) && e.shiftKey && ['i', 'j', 'c'].includes(k))) e.preventDefault(); });
 
-  /* ---------------- the film: nothing loads until play; chapters seek; pauses when scrolled away ---------------- */
-  { const v = $('#filmVideo'), wrap = v && v.closest('.film-player'), btn = $('#filmPlay'), ch = $$('#filmCh button');
-    if (v && wrap) {
-      const mob = matchMedia('(max-width: 700px)').matches;
-      if (mob) { wrap.classList.add('mob'); v.poster = v.dataset.posterMob; }
-      const go = t => { if (!v.getAttribute('src')) { v.src = mob ? v.dataset.mob : v.dataset.desk; v.load(); } wrap.classList.add('on'); v.controls = true; if (typeof t === 'number') { const seek = () => { v.currentTime = t; }; if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true }); } v.play().catch(() => {}); };
-      btn && btn.addEventListener('click', () => go());
-      ch.forEach(b => b.addEventListener('click', () => { go(+b.dataset.t); if (wrap.getBoundingClientRect().top < 0 || wrap.getBoundingClientRect().bottom > innerHeight) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
-      v.addEventListener('timeupdate', () => { let k = -1; ch.forEach((b, i) => { if (v.currentTime >= +b.dataset.t - .2) k = i; }); ch.forEach((b, i) => b.classList.toggle('on', i === k)); });
-      v.addEventListener('play', () => { if (typeof gtag === 'function') gtag('event', 'film_play', { position: Math.round(v.currentTime) }); });
-      v.addEventListener('ended', () => { if (typeof gtag === 'function') gtag('event', 'film_complete'); });
-      new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting && !v.paused) v.pause(); }), { threshold: .15 }).observe(wrap);
+  /* ---------------- films: nothing loads until play; chapters seek; pauses when scrolled away ----------------
+     Two players share this: the client-results film (#film) and the optional founders' story under the ascent
+     (#storyFilm, opened by #storyTab). A video with data-mob-tall gets its 4:5 phone cut on small screens. */
+  const mobQ = matchMedia('(max-width: 700px)').matches;
+  const players = [];
+  $$('.film-player').forEach(wrap => {
+    const v = $('video', wrap), btn = $('.film-play', wrap);
+    const list = wrap.nextElementSibling && wrap.nextElementSibling.matches('.film-ch') ? wrap.nextElementSibling : null;
+    const ch = list ? $$('button', list) : [];
+    if (!v) return;
+    const ev = wrap.closest('#storyFilm') ? 'story' : 'film';
+    if (mobQ) { if (v.hasAttribute('data-mob-tall')) wrap.classList.add('mob'); if (v.dataset.posterMob) v.poster = v.dataset.posterMob; }
+    const go = t => { if (!v.getAttribute('src')) { v.src = mobQ ? v.dataset.mob : v.dataset.desk; v.load(); } wrap.classList.add('on'); v.controls = true; if (typeof t === 'number') { const seek = () => { v.currentTime = t; }; if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true }); } v.play().catch(() => {}); };
+    btn && btn.addEventListener('click', () => go());
+    ch.forEach(b => b.addEventListener('click', () => { go(+b.dataset.t); const r = wrap.getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight) wrap.scrollIntoView({ behavior: 'smooth', block: 'center' }); }));
+    v.addEventListener('timeupdate', () => { let k = -1; ch.forEach((b, i) => { if (v.currentTime >= +b.dataset.t - .2) k = i; }); ch.forEach((b, i) => b.classList.toggle('on', i === k)); });
+    v.addEventListener('play', () => { players.forEach(p => { if (p.v !== v && !p.v.paused) p.v.pause(); }); if (typeof gtag === 'function') gtag('event', ev + '_play', { position: Math.round(v.currentTime) }); });
+    v.addEventListener('ended', () => { if (typeof gtag === 'function') gtag('event', ev + '_complete'); });
+    new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting && !v.paused) v.pause(); }), { threshold: .15 }).observe(wrap);
+    players.push({ v, go });
+  });
+  { const tab = $('#storyTab'), box = $('#storyFilm');
+    if (tab && box) {
+      const story = players.find(p => box.contains(p.v));
+      const refresh = () => { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); };
+      const open = play => { box.hidden = false; tab.setAttribute('aria-expanded', 'true'); tab.classList.add('on'); refresh(); if (play && story) story.go(); };
+      const close = () => { box.hidden = true; tab.setAttribute('aria-expanded', 'false'); tab.classList.remove('on'); if (story) story.v.pause(); refresh(); };
+      tab.addEventListener('click', () => { if (box.hidden) { open(true); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else close(); });
+      $$('[data-story-open]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(false); setTimeout(() => box.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); }));
     } }
   /* ---------------- scroll-driven bits ---------------- */
   if (G && ST && !reduce) {

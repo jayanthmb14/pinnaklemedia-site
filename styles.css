@@ -1278,3 +1278,19 @@ body.themed .playbook{background:linear-gradient(180deg,color-mix(in srgb,var(--
 .rw-badge b{color:var(--yellow);font-family:var(--font-l)}
 @media(max-width:640px){.rw-tile{width:72px}.rw-badge{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.rw-track{animation:none}.rw-row{overflow-x:auto}}
+/* founders' story film, optional, under the ascent (22 Nov 2026) */
+.story-tab{appearance:none;display:inline-flex;align-items:center;gap:14px;padding:8px 20px 8px 8px;border-radius:999px;border:1px solid rgba(15,15,15,.12);background:#0F0F0F;color:#fff;font:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 30px -16px rgba(15,15,15,.6);transition:transform .3s var(--ease),box-shadow .3s}
+.story-tab:hover{transform:translateY(-2px);box-shadow:0 18px 36px -16px rgba(246,149,27,.55)}
+.story-tab .st-dot{width:44px;height:44px;border-radius:50%;background:var(--grad);display:grid;place-items:center;flex:none;box-shadow:0 0 0 6px rgba(251,225,0,.16)}
+.story-tab .st-dot svg{width:42%;height:42%;fill:#0F0F0F;margin-left:6%;transition:transform .3s}
+.story-tab.on .st-dot svg{transform:rotate(90deg)}
+.story-tab .st-t{display:flex;flex-direction:column;line-height:1.15}
+.story-tab b{font-family:var(--font-d);font-size:17px;letter-spacing:-.01em}
+.story-tab i{font-style:normal;font-size:12px;color:rgba(255,255,255,.65);margin-top:3px}
+.story-film{margin:6px 0 clamp(40px,6vw,80px);padding:clamp(12px,2vw,20px);border-radius:26px;background:#0F0F0F;animation:storyIn .5s var(--ease)}
+.story-film .film-ch button{color:rgba(255,255,255,.82)}
+.ascent-cta:has(+ .story-film:not([hidden])){padding-bottom:16px}
+@keyframes storyIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.film-note a{color:var(--yellow);text-decoration:none;font-weight:600}
+.film-note a:hover{text-decoration:underline}
+@media(max-width:700px){.story-tab{width:100%}.story-tab b{font-size:15px}}
