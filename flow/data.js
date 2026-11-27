@@ -134,7 +134,7 @@ window.PF = (() => {
     ['What happens if I stop?', 'Month to month, no lock-in. Your accounts stay connected to you, we hand over the login and the documentation, and nothing we built is held hostage.'],
   ];
 
-  const tape = [['60 s', 'missed-call text back, every time'], ['30 s', 'reply to a web form or DM'], ['8', 'platforms posted from one queue'], ['1 login', 'replaces 15 to 20 tools'], ['4 weeks', 'kickoff to live'], ['$1', 'to start, seven days, your number'], ['24/7', 'front desk that never misses']];
+  const tape = [['60 s', 'missed-call text back, every time'], ['30 s', 'reply to a web form or DM'], ['8', 'platforms posted from one queue'], ['1 login', 'replaces up to 21 tools'], ['4 weeks', 'kickoff to live'], ['$1', 'to start, seven days, your number'], ['24/7', 'front desk that never misses']];
 
   return { channels, people, story, core5, screens, stack, stations, niches, numbers, reviews, offers, addons, start, launch, faq, tape };
 })();
