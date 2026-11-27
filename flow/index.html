@@ -8,7 +8,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-79K5KFY1W8');
+  (function(){var k='pm_internal',q=new URLSearchParams(location.search).get(k),i=false;try{if(q==='1')localStorage.setItem(k,'1');if(q==='0')localStorage.removeItem(k);i=localStorage.getItem(k)==='1';}catch(e){}
+  gtag('config', 'G-79K5KFY1W8', i ? {traffic_type:'internal'} : {});})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CRM for Coaches, Set Up and Run for You | PinnakleFlow</title>
@@ -28,6 +29,7 @@
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
 <script type="application/ld+json" id="faqLd"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"PinnakleFlow","serviceType":"CRM and follow-up automation for coaches","description":"PinnakleFlow is a CRM and follow-up system for coaches, consultants and small businesses. Every lead answered in 60 seconds, with bookings, reminders, payments, courses and reviews in one login, run for you by Pinnakle Media.","url":"https://pinnaklemedia.com/flow/","provider":{"@type":"Organization","name":"Pinnakle Media","url":"https://pinnaklemedia.com"},"areaServed":["US","CA","GB","AU","NZ","IE","DE","NL","SE","CH","SG","AE"],"audience":{"@type":"Audience","audienceType":"Coaches, consultants and small businesses"},"offers":{"@type":"Offer","name":"$1 start, seven days","price":"1","priceCurrency":"USD","description":"Start for $1 for seven days. The dollar is charged on the call, once you have seen the plan. Refunded if you stop at day seven.","url":"https://pinnaklemedia.com/flow/"}}</script>
+<link rel="stylesheet" href="/assets/lead/lead.css?v=20261127">
 </head>
 <body>
 <div class="progress" aria-hidden="true"></div>
@@ -290,6 +292,8 @@
   </div>
 </section>
 
+<section data-lead-audit id="free-audit" aria-label="Free audit"></section>
+
 <section class="cta" id="connect">
   <div class="wrap">
     <div class="cta-box rv">
@@ -323,7 +327,7 @@
   <a href="https://pinnaklemedia.com" target="_blank" rel="noopener"><img src="assets/brand/logo.svg" alt="Pinnakle Media" width="100" height="22"></a>
   <div class="switch three" data-on="flow" role="group" aria-label="Pinnakle sites"><a href="https://pinnaklemedia.com/" class="sw"><i></i>Studio</a><a href="#top" class="sw on"><i></i>Flow</a><a href="https://pinnaklemedia.app/" class="sw"><i></i>OS</a><span class="sw-knob" aria-hidden="true"></span></div>
   <div class="foot-links"><a href="https://pinnaklemedia.com" target="_blank" rel="noopener">pinnaklemedia.com</a><a href="https://www.instagram.com/pinnaklemedia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/pinnakle-media-87b2672a0/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:pinnaklemedia@gmail.com">Email</a></div>
-  <div>© <span data-year>2026</span> PKJMB Media Pvt Ltd · PinnakleFlow is built and run by Pinnakle Media · Bengaluru</div>
+  <div>© <span data-year>2026</span> PKJMB Media Pvt Ltd · PinnakleFlow is built and run by Pinnakle Media · Bengaluru · <a href="/privacy-policy/">Privacy policy</a></div>
 </div>
 <div class="wrap legal">PinnakleFlow is operated by PKJMB Media Pvt Ltd. Screens show a demo account with fictional contacts. Benchmarks marked “typical” are industry figures, not guarantees. Figures in “What the flow did this quarter” and the live counter are demo-account totals. Quotes and names in “What owners tend to say” are illustrative composites, not published reviews. The $1 start is a seven-day setup of the core five automations on your own number; terms on the call. Messaging usage is billed at cost and disclosed before activation.</div>
 <div class="wrap credit">✨ Designed &amp; built by <a href="https://www.linkedin.com/in/jayanthmb/" target="_blank" rel="noopener"><b>Jayanth M B</b></a>, founder of Pinnakle Media ✨ · Last updated November 2026</div>
@@ -338,5 +342,6 @@
 <!-- Live chat: messages land in the PinnakleFlow inbox (Ad Leads Demo) -->
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6ae19b50af8e5d42715abc93" data-source="WEB_USER" defer></script>
 <script defer src="chat.js?v=3"></script>
+<script src="/assets/lead/lead.js?v=20261127" defer></script>
 </body>
 </html>

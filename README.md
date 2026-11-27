@@ -76,6 +76,19 @@ Check: `curl -s localhost:8766/ | grep -c "<details"` should print the FAQ count
 - `/youtube-video-editing/` and `/personal-branding-agency/`: static HTML (no app.js), sharing `styles.css` plus `pages.css`. Each has its own title, meta description, canonical, OG/Twitter, and Service, FAQPage, BreadcrumbList and WebPage JSON-LD (provider `https://pinnaklemedia.com/#organization`). Keep the visible FAQ text and the FAQPage JSON-LD identical when editing.
 - New pages go in `sitemap.xml` and `llms.txt`, the nav "Services" menu and the footer.
 
+## Lead capture (added 27 Nov 2026)
+
+- `assets/lead/lead.js` + `lead.css` load on every page.
+  - Every "Book a call" link (any `tidycal.com/pinnaklemedia` link) opens a 3-step qualifier first: service, link, monthly budget, start date, name, email. Budget **$1,000+/mo** sees the calendar; below that gets the free audit, with a small "book anyway" link.
+  - `<section data-lead-audit>` before the closing CTA renders a free-audit form. The offer changes by page (YouTube channel audit, LinkedIn teardown, content audit, lead follow-up audit).
+  - Exit-intent / 60%-scroll pop-up with the same audit offer, at most once a week, never after a sign-up.
+  - Visitors from ChatGPT, Perplexity, Gemini, Claude or Copilot see a short welcome bar.
+  - GA4 events: `lead_form_open`, `generate_lead` (lead_type, qualified, budget, service), `book_call_click`, `newsletter_signup`, `lead_popup_view`, `ai_welcome_view`.
+  - Team traffic: open any page once with `?pm_internal=1` on each team browser. GA then tags it `traffic_type=internal` (undo with `?pm_internal=0`).
+- `api/lead.php` receives the forms (honeypot, fill-time check, 8 per hour per IP), saves each lead as a JSON line in `~/pm-leads/leads.jsonl` (outside `public_html`), and emails it to pinnaklemedia@gmail.com.
+  - Optional: create `~/pm-leads/config.php` on the server with `$SLACK_WEBHOOK` and/or `$FORWARD_WEBHOOK` to also post every lead to Slack or any webhook. Never commit that file.
+- `/privacy-policy/` covers the forms, the newsletter and analytics.
+
 ## Deploy
 
 Pushes to `main` deploy automatically to Hostinger (Git deploy to `public_html`). The host caches CSS and JS for seven days, so bump the `?v=` query string on `styles.css`, `pages.css`, `data.js` and `app.js` in every HTML page that loads them with every release.
