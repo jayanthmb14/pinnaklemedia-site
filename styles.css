@@ -1294,3 +1294,7 @@ body.themed .playbook{background:linear-gradient(180deg,color-mix(in srgb,var(--
 .film-note a{color:var(--yellow);text-decoration:none;font-weight:600}
 .film-note a:hover{text-decoration:underline}
 @media(max-width:700px){.story-tab{width:100%}.story-tab b{font-size:15px}}
+
+/* SEO 28 Nov 5A: the plain-language H1 sits where the eyebrow was */
+.hero-h1{font-size:12.5px;line-height:1.5;max-width:64ch;text-transform:none;letter-spacing:.02em;color:var(--ink-2,#333);font-weight:600}
+@media(max-width:700px){.hero-h1{font-size:11.5px}}

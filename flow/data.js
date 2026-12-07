@@ -71,7 +71,7 @@ window.PF = (() => {
     { k: 18420, suf: '+', t: 'conversations answered', s: 'demo account, last 90 days', bars: [3, 5, 4, 6, 7, 6, 8, 9] },
     { k: 2960, suf: '', t: 'calls booked', s: 'by text, DM and web form, no human dialling', bars: [2, 3, 3, 5, 6, 6, 8, 9] },
     { k: 1184, suf: '', t: 'reviews requested', s: '4.8 average on the ones that came back', bars: [4, 4, 5, 5, 6, 8, 8, 9] },
-    { k: 60, suf: ' s', t: 'median first reply', s: 'missed call to text, every hour of the day', bars: [9, 8, 7, 6, 5, 4, 4, 3] },
+    { k: 60, suf: ' s', t: 'median first reply', s: 'demo account, missed call to text, every hour of the day', bars: [9, 8, 7, 6, 5, 4, 4, 3] },
     { k: 41, suf: '%', t: 'of booked calls', s: 'came from a lead that first messaged after 7 pm', bars: [3, 4, 4, 5, 6, 7, 8, 9] },
     { k: 21, suf: '', t: 'tools cancelled', s: 'by one client last quarter, one login left', bars: [9, 8, 8, 6, 5, 4, 2, 1] },
   ];
