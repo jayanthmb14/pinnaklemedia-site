@@ -539,7 +539,7 @@
     const list = wrap.nextElementSibling && wrap.nextElementSibling.matches('.film-ch') ? wrap.nextElementSibling : null;
     const ch = list ? $$('button', list) : [];
     if (!v) return;
-    const ev = wrap.closest('#storyFilm') ? 'story' : 'film';
+    const ev = wrap.closest('#storyFilm') ? 'story' : wrap.closest('#anniversary') ? 'anniversary' : 'film';
     if (mobQ) { if (v.hasAttribute('data-mob-tall')) wrap.classList.add('mob'); if (v.dataset.posterMob) v.poster = v.dataset.posterMob; }
     const go = t => { if (!v.getAttribute('src')) { v.src = mobQ ? v.dataset.mob : v.dataset.desk; v.load(); } wrap.classList.add('on'); v.controls = true; if (typeof t === 'number') { const seek = () => { v.currentTime = t; }; if (v.readyState >= 1) seek(); else v.addEventListener('loadedmetadata', seek, { once: true }); } v.play().catch(() => {}); };
     btn && btn.addEventListener('click', () => go());
