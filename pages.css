@@ -71,3 +71,4 @@
 .legal-page ul{padding-left:20px}
 .legal-page li{margin:0 0 10px}
 .legal-page a{color:var(--orange-deep);text-decoration:underline}
+.sp-updated{margin:-4px 0 14px;font-size:13px;letter-spacing:.02em;color:var(--ink-3,#6b6b6b)}
